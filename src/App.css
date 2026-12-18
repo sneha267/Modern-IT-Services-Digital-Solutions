@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-appear: appear 0.8s ease-in-out  both;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+@utility animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+@utility animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+@utility animation-delay-900 {
+  animation-delay: 900ms;
+}
+@utility animation-delay-1200 {
+  animation-delay: 1200ms;
+}
+body{
+  font-family:'DM Sans',
+    sans-serif;
+}
+.icons{
+  
+  width: 43px;
+  height: 43px;
+  text-align: center;
+}
+.lavender{
+  background: #eeeaff;
+  color: #7d6db5;
+}
+.mint {
+  background: #e4f4e9;
+  color: #5b9b72;
+}
+
+.peach {
+  background: #fff0e5;
+  color: #c68d5b;
+}
+
+.blue {
+  background: #e7f0ff;
+  color: #6487b8;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+section {
+  scroll-margin-top: 90px;
+}
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
