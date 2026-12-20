@@ -6,7 +6,7 @@ import Footer from "./components/Footer.jsx";
 import ServicesDetails from "./pages/ServiceDetails.jsx";
 import Contact from "./components/Contact.jsx";
 import Projects from "./components/Projects.jsx";
-import Dashboard from "./components/Dashboard.jsx";
+import Dashboard from "./pages/Home.jsx";
 import PageNotFound from "./pages/PageNotFound.jsx";
 // import { useEffect } from "react";
 // import { useLocation } from "react-router-dom";

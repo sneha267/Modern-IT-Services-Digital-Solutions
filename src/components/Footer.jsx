@@ -82,17 +82,17 @@ const Footer = () => {
         <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 text-black leading-8 px-6 sm:px-8 lg:px-10">
           <p className="text-lg">GET IN TOUCH</p>
           <a
-            href="hello@taskflow.example"
+            href="hello@ModernITServicesDigitalSolutions.example"
             className="leading-[2.5] text-lg text-black"
           >
-            hello@taskflow.example
+            hello@ModernITServicesDigitalSolutions.example
           </a>
           <span className="text-lg">Made for the team, everywhere</span>
         </div>
       </div>
       <hr className="text-blue-100 mt-10 w-full" />
       <div className="text-center text-black mt-5">
-        © 2026 TaskFlow, Inc. All rights reserved.
+        © 2026 Modern-IT-Services-Digital-Solutions, Inc. All rights reserved.
       </div>
       {/* <div className="text-end text-black">
         privacy
