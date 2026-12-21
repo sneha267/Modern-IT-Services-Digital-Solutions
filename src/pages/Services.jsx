@@ -1,9 +1,10 @@
-// import {useState} from "react"
+import {useRef} from "react"
 // import { ToggleRight, ToggleLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import ServiceCard from "../components/ServiceCard.jsx";
 const Services = () => {
   const navigate = useNavigate();
+  const serviceRef = useRef(null)
   return (
     <div className="h-full pt-10 bg-yellow-100/50 mb-4  text-black max-w-full px-4  mx-auto">
       <div className="max-w-6xl mt-4 mx-auto">
@@ -19,7 +20,7 @@ const Services = () => {
         <div className="grid grid-cols-2 gap-5 mt-4">
           <button
             onClick={() =>
-              document.getElementById("service-list")?.scrollIntoView({
+              serviceRef.current?.scrollIntoView({
                 behavior: "smooth",
               })
             }
@@ -34,7 +35,7 @@ const Services = () => {
             Get a Free Consultation
           </button>
         </div>
-        <ServiceCard />
+        <ServiceCard serviceRef={serviceRef} />
         <section className="py-14">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold">What We Do</h2>

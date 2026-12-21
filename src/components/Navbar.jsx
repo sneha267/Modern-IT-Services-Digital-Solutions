@@ -1,10 +1,19 @@
 import {useState} from "react"
-import { GraduationCap, Menu } from "lucide-react";
-import { Link } from "react-router-dom";
+import { GraduationCap, Menu, Search } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 const Navbar = () => {
   const [isOpen, setIsOpen]=useState(false);
   const toggleMenu=()=>{
     setIsOpen(!isOpen);
+  }
+  const [searchTerm, setSearchTerm] = useState("")
+  const navigate=useNavigate();
+  const handleSearch = (e)=>{
+    e.preventDefault();
+    if(searchTerm.trim()){
+      navigate(`/services?search=${encodeURIComponent(searchTerm.trim())}`);
+      setSearchTerm("");
+    }
   }
   return (
     <>
@@ -45,13 +54,28 @@ const Navbar = () => {
                   Services
                 </Link>
               </li>
-              <li className="text-sm sm:text-sm px-2 sm:px-3 py-1 sm:py-2   hover:shadow-none outline-indigo-900  hover:bg-yellow-500 hover:scale-105 sm:hover:scale-110 transition-all">
+              {/* <li className="text-sm sm:text-sm px-2 sm:px-3 py-1 sm:py-2   hover:shadow-none outline-indigo-900  hover:bg-yellow-500 hover:scale-105 sm:hover:scale-110 transition-all">
                 <Link className="lg:px-2 text-lg" to="/services-details">
                   Services Details
                 </Link>
-              </li>
+              </li> */}
             </ul>
             {/* </div> */}
+            <form
+              onSubmit={handleSearch}
+              className="hidden lg:flex items-center border border-indigo-300 rounded-lg bg-white px-3 py-2"
+            >
+              <input
+                type="text"
+                placeholder="Search services..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="outline-none w-36 xl:w-48 text-sm"
+              />
+              <button type="submit" aria-label="search services">
+                <Search size={20} className="text-indigo-800" />
+              </button>
+            </form>
             <div className="flex min-w-0">
               <button className=" shadow-indigo-100 hover:scale-105 sm:hover:scale-110 cursor-pointer rounded bg-green-500 text-white p-1 sm:p-2 sm:mb-2 ml-4 text-sm sm:text-base ">
                 Login

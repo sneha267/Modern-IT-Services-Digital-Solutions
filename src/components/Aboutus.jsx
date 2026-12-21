@@ -1,4 +1,6 @@
+import {useNavigate} from "react-router-dom"
 const Aboutus = () => {
+    const navigate = useNavigate();
   const values = [
     {
       icon: "✦",
@@ -355,7 +357,7 @@ const Aboutus = () => {
           </p>
 
           <button
-            onClick={() => (window.location.href = "/contact")}
+            onClick={() => navigate("/contact")}
             className="mt-8 bg-gray-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 hover:scale-105 transition duration-300 shadow-md"
           >
             Get in Touch →

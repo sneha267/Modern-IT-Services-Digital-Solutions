@@ -85,7 +85,7 @@ const Footer = () => {
             href="hello@ModernITServicesDigitalSolutions.example"
             className="leading-[2.5] text-lg text-black"
           >
-            hello@ModernITServicesDigitalSolutions.example
+            hello@MITSDSolutions.example
           </a>
           <span className="text-lg">Made for the team, everywhere</span>
         </div>
