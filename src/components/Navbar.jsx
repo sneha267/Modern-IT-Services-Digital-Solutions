@@ -77,12 +77,18 @@ const Navbar = () => {
               </button>
             </form>
             <div className="flex min-w-0">
-              <button className=" shadow-indigo-100 hover:scale-105 sm:hover:scale-110 cursor-pointer rounded bg-green-500 text-white p-1 sm:p-2 sm:mb-2 ml-4 text-sm sm:text-base ">
+              <Link
+                to="/login"
+                className=" shadow-indigo-100 hover:scale-105 sm:hover:scale-110 cursor-pointer rounded bg-green-500 text-white p-1 sm:p-2 sm:mb-2 ml-4 text-sm sm:text-base "
+              >
                 Login
-              </button>
-              <button className=" shadow-indigo-100 hover:scale-105 sm:hover:scale-110 cursor-pointer rounded bg-blue-500 text-white p-1 sm:p-2 sm:mb-2 ml-4 text-sm sm:text-base ">
+              </Link>
+              <Link
+                to="/register"
+                className=" shadow-indigo-100 hover:scale-105 sm:hover:scale-110 cursor-pointer rounded bg-blue-500 text-white p-1 sm:p-2 sm:mb-2 ml-4 text-sm sm:text-base "
+              >
                 Signup
-              </button>
+              </Link>
             </div>
             <button
               onClick={toggleMenu}
