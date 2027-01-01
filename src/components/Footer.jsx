@@ -32,31 +32,34 @@ const Footer = () => {
   return (
     <footer className="bg-indigo-950 text-white mt-16">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-16 pb-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-8 lg:px-10 pt-8 pb-8 sm:pt-16 sm:pb-12 lg:font-4xl">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-8 lg:gap-8">
           {/* Company Information */}
           <div className="lg:pr-8">
-            <Link to="/" className="flex items-center gap-3 mb-6 group w-fit">
+            <Link
+              to="/"
+              className="flex items-center gap-3 lg:mb-6 sm:mb-4 sm:text-base group w-fit"
+            >
               <div className="bg-yellow-400 p-2 rounded-xl group-hover:rotate-6 transition-transform">
                 <GraduationCap size={38} className="text-indigo-950" />
               </div>
 
               <div>
-                <h2 className="text-xl font-extrabold">Modern IT</h2>
+                <h2 className="text-md font-extrabold">Modern IT</h2>
                 <p className="text-xs tracking-widest text-indigo-300">
                   DIGITAL SOLUTIONS
                 </p>
               </div>
             </Link>
 
-            <p className="text-indigo-200 text-sm leading-7">
+            <p className="text-indigo-200 text-sm leading-4 text-justify">
               Empowering businesses with innovative technology and modern
               digital solutions. We help turn your ideas into meaningful digital
               experiences.
             </p>
 
             {/* Social Media */}
-            <div className="flex items-center gap-3 mt-7">
+            <div className="flex items-center gap-3 mt-7 sm:mt-4">
               <a
                 href="https://www.linkedin.com/"
                 target="_blank"
@@ -91,7 +94,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-bold mb-6">Quick Links</h3>
+            <h3 className="text-lg font-bold lg:mb-6 sm:mb-2">Quick Links</h3>
 
             <div className="w-10 h-1 bg-yellow-400 rounded-full mb-5" />
 
@@ -112,7 +115,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h3 className="text-lg font-bold mb-6">Our Services</h3>
+            <h3 className="text-lg font-bold lg:mb-6 sm:mb-2">Our Services</h3>
 
             <div className="w-10 h-1 bg-yellow-400 rounded-full mb-5" />
 
@@ -133,11 +136,11 @@ const Footer = () => {
 
           {/* Contact Information */}
           <div>
-            <h3 className="text-lg font-bold mb-6">Get In Touch</h3>
+            <h3 className="text-lg font-bold lg:mb-6 sm:mb-2 ">Get In Touch</h3>
 
             <div className="w-10 h-1 bg-yellow-400 rounded-full mb-5" />
 
-            <p className="text-sm text-indigo-200 leading-7 mb-6">
+            <p className="text-sm text-indigo-200 leading-4 mb-6">
               Have a project in mind? Let's discuss how we can help your
               business grow.
             </p>
@@ -159,7 +162,7 @@ const Footer = () => {
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 mt-8 bg-yellow-400 text-indigo-950 px-5 py-3 rounded-lg font-bold text-sm hover:bg-yellow-300 hover:shadow-lg hover:shadow-yellow-400/20 transition-all duration-300"
+              className="inline-flex items-center gap-2 mt-2 bg-yellow-400 text-indigo-950 px-5 py-3 rounded-lg font-bold text-sm hover:bg-yellow-300 hover:shadow-lg hover:shadow-yellow-400/20 transition-all duration-300"
             >
               Let's Talk
               <ArrowRight size={17} />
@@ -188,7 +191,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
- {/* <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 leading-8">
+        {/* <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 leading-8">
           <Link to="/#features" className="leading-[2.5] text-lg   text-black">
             Features
           </Link>
@@ -235,7 +238,6 @@ const Footer = () => {
           </a>
           <span className="text-lg">Made for the team, everywhere</span>
         </div> */}
-
       </div>
     </footer>
   );

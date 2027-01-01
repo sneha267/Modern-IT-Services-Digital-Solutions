@@ -33,10 +33,10 @@ const reasons = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="bg-yellow-50 py-20 px-6">
+    <section className="bg-yellow-50 py-4 px-3 sm:py-12 sm:px-6">
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
           <span className="text-yellow-600 font-semibold uppercase tracking-wider text-sm">
             Why Work With Us
           </span>
@@ -53,14 +53,14 @@ const WhyChooseUs = () => {
         </div>
 
         {/* Reasons Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-3 px-3 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:gap-7">
           {reasons.map((reason) => {
             const Icon = reason.icon;
 
             return (
               <div
                 key={reason.id}
-                className="bg-white p-7 rounded-2xl border border-yellow-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
+                className="min-w-[85%] snap-start sm:min-w-0 bg-white p-5 sm:p-7 rounded-2xl border border-yellow-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
               >
                 <div className="bg-yellow-100 text-yellow-700 w-14 h-14 rounded-xl flex items-center justify-center mb-6">
                   <Icon size={28} />
