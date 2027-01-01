@@ -13,6 +13,7 @@ import PageNotFound from "./pages/PageNotFound.jsx";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import {BrowserRouter as Browser, Routes, Route} from "react-router-dom"
+import ScrollToTop from "./components/ScrollToTop";
 function App() {
 
 
@@ -21,6 +22,7 @@ function App() {
     <div className=" bg-white max-h-full">
       <Browser>
         <Navbar />
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/about-us" element={<Aboutus />} />

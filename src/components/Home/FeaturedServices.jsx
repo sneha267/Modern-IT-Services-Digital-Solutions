@@ -53,7 +53,7 @@ const FeaturedServices = () => {
                 <div
                   key={service.id}
                   className={`group flex-col h-full bg-yellow-50 border border-yellow-200 rounded-2xl p-5 sm:p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 ${
-                    index >= 2 ? "hidden sm:flex" : "flex"
+                    index >= 1 ? "hidden sm:flex" : "flex"
                   }`}
                 >
                   {/* Icon */}
