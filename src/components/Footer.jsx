@@ -188,7 +188,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
- <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 leading-8">
+ {/* <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 leading-8">
           <Link to="/#features" className="leading-[2.5] text-lg   text-black">
             Features
           </Link>
@@ -234,7 +234,7 @@ const Footer = () => {
             hello@MITSDS.com
           </a>
           <span className="text-lg">Made for the team, everywhere</span>
-        </div>
+        </div> */}
 
       </div>
     </footer>
