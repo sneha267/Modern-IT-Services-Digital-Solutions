@@ -1,104 +1,196 @@
+import {
+  GraduationCap,
+  // Linkedin,
+  // Instagram,
+  // Facebook,
+  Mail,
+  
+  MapPin,
+  ArrowUpRight,
+  ArrowRight,
+} from "lucide-react";
 
-import { GraduationCap, Menu } from "lucide-react";
 import { Link } from "react-router-dom";
+
 const Footer = () => {
+  const quickLinks = [
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about-us" },
+    { name: "Our Services", path: "/services" },
+    { name: "Contact Us", path: "/contact" },
+  ];
+
+  const services = [
+    "Web Development",
+    "Mobile App Development",
+    "UI/UX Design",
+    "Cloud Computing",
+    "AI & Automation",
+    "Cybersecurity",
+  ];
+
   return (
-    // < className=" w-full sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4 sm:px-6 lg:px-8 mx-auto bg-yellow-500 mt-2 pb-10">
-    <div className="  w-full mx-auto bg-yellow-500 mt-4 p-10 pb-6 sm:pb-10">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4 w-full max-w-7xl mx-auto">
-        <div className="col-span-1 sm:col-span-2 lg:col-span-2 px-6 sm:px-8 lg:px-10 leading-8">
-          <div className="items-center py-4 text-3xl sm:text-4xl text-black font-extrabold">
-            <Link className="lg:px-2 text-lg" to="/">
-              <GraduationCap
-                size={88}
-                color="#e81a1a"
-                strokeWidth={1.5}
-                nonScalingStroke
-              />
+    <footer className="bg-indigo-950 text-white mt-16">
+      {/* Main Footer */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-16 pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+          {/* Company Information */}
+          <div className="lg:pr-8">
+            <Link to="/" className="flex items-center gap-3 mb-6 group w-fit">
+              <div className="bg-yellow-400 p-2 rounded-xl group-hover:rotate-6 transition-transform">
+                <GraduationCap size={38} className="text-indigo-950" />
+              </div>
+
+              <div>
+                <h2 className="text-xl font-extrabold">Modern IT</h2>
+                <p className="text-xs tracking-widest text-indigo-300">
+                  DIGITAL SOLUTIONS
+                </p>
+              </div>
+            </Link>
+
+            <p className="text-indigo-200 text-sm leading-7">
+              Empowering businesses with innovative technology and modern
+              digital solutions. We help turn your ideas into meaningful digital
+              experiences.
+            </p>
+
+            {/* Social Media */}
+            <div className="flex items-center gap-3 mt-7">
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-full bg-indigo-900 hover:bg-yellow-400 hover:text-indigo-950 transition-all duration-300"
+              >
+                {/* <Linkedin size={19} /> */}Ldin
+              </a>
+
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="p-2.5 rounded-full bg-indigo-900 hover:bg-yellow-400 hover:text-indigo-950 transition-all duration-300"
+              >
+                {/* <Instagram size={19} /> */}ig
+              </a>
+
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="p-2.5 rounded-full bg-indigo-900 hover:bg-yellow-400 hover:text-indigo-950 transition-all duration-300"
+              >
+                {/* <Facebook size={19} /> */}fb
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-lg font-bold mb-6">Quick Links</h3>
+
+            <div className="w-10 h-1 bg-yellow-400 rounded-full mb-5" />
+
+            <ul className="space-y-4">
+              {quickLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className="flex items-center gap-2 text-sm text-indigo-200 hover:text-yellow-400 hover:translate-x-1 transition-all duration-300"
+                  >
+                    <ArrowUpRight size={15} />
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="text-lg font-bold mb-6">Our Services</h3>
+
+            <div className="w-10 h-1 bg-yellow-400 rounded-full mb-5" />
+
+            <ul className="space-y-4">
+              {services.map((service) => (
+                <li key={service}>
+                  <Link
+                    to="/services"
+                    className="flex items-center gap-2 text-sm text-indigo-200 hover:text-yellow-400 hover:translate-x-1 transition-all duration-300"
+                  >
+                    <ArrowUpRight size={15} />
+                    {service}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Information */}
+          <div>
+            <h3 className="text-lg font-bold mb-6">Get In Touch</h3>
+
+            <div className="w-10 h-1 bg-yellow-400 rounded-full mb-5" />
+
+            <p className="text-sm text-indigo-200 leading-7 mb-6">
+              Have a project in mind? Let's discuss how we can help your
+              business grow.
+            </p>
+
+            <div className="space-y-5">
+              <a
+                href="mailto:hello@mitsdsolutions.example"
+                className="flex items-start gap-3 text-sm text-indigo-200 hover:text-yellow-400 transition-colors"
+              >
+                <Mail size={19} className="text-yellow-400 shrink-0 mt-1" />
+                <span className="break-all">hello@mitsdsolutions.example</span>
+              </a>
+
+              <div className="flex items-start gap-3 text-sm text-indigo-200">
+                <MapPin size={19} className="text-yellow-400 shrink-0 mt-1" />
+                <span>Digital Solutions, India</span>
+              </div>
+            </div>
+
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 mt-8 bg-yellow-400 text-indigo-950 px-5 py-3 rounded-lg font-bold text-sm hover:bg-yellow-300 hover:shadow-lg hover:shadow-yellow-400/20 transition-all duration-300"
+            >
+              Let's Talk
+              <ArrowRight size={17} />
             </Link>
           </div>
-          <p className="text-md  text-black">
-            Make work feel a little more human.
-            <br /> A calmer, clearer way for teams to move forward.
-          </p>
-          <div className="flex gap-4 mt-2">
-            <a
-              href="https://www.linkedin.com/"
-              className="w-7 h-7 place-items-center grid font-size-9  text-lg  rounded-full border-2 border-[#526056] text-white bg-black"
-            >
-              i
-            </a>
-            <a
-              href="https://www.instagram.com/"
-              className="w-7 h-7 place-items-center grid font-size-9 text-lg   rounded-full border-2 border-[#526056] text-white bg-black"
-            >
-              ig
-            </a>
-            <a
-              href="https://x.com/"
-              className="w-7 h-7 place-items-center grid font-size-9  text-lg  rounded-full border-2 border-[#526056] text-white bg-black"
-            >
-              X
-            </a>
+        </div>
+      </div>
+
+      {/* Bottom Footer */}
+      <div className="border-t border-indigo-800">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <p className="text-sm text-indigo-300">
+              © {new Date().getFullYear()} Modern IT Services Digital Solutions.
+              All rights reserved.
+            </p>
+
+            <div className="flex gap-6 text-sm text-indigo-300">
+              <Link to="/" className="hover:text-yellow-400 transition-colors">
+                Privacy Policy
+              </Link>
+
+              <Link to="/" className="hover:text-yellow-400 transition-colors">
+                Terms & Conditions
+              </Link>
+            </div>
           </div>
         </div>
-        <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 leading-8">
-          <Link to="/#features" className="leading-[2.5] text-lg   text-black">
-            Features
-          </Link>
-          <Link to="/#" className="leading-[2.5]  text-lg    text-black">
-            Dashboard
-          </Link>
-          <Link
-            to="/#how-it-works"
-            className="leading-[2.5] text-lg   text-black"
-          >
-            How-it-works
-          </Link>
-          <Link to="/#pricing" className="leading-[2.5] text-lg  text-black">
-            Pricing
-          </Link>
-        </div>
-        <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 ">
-          <Link to="/#contact" className=" text-lg leading-[2.5]   text-black">
-            About us
-          </Link>
-          <Link
-            to="/#contact"
-            className="   text-lg  leading-[2.5]  text-black"
-          >
-            Contact
-          </Link>
-          <Link
-            to="/#help-center"
-            className=" leading-[2.5] text-lg    text-black"
-          >
-            Help center
-          </Link>
-          <Link to="/#faqs" className=" leading-[2.5] text-lg  text-black">
-            FAQs
-          </Link>
-        </div>
-        <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 text-black leading-8 px-6 sm:px-8 lg:px-10">
-          <p className="text-lg">GET IN TOUCH</p>
-          <a
-            href="hello@ModernITServicesDigitalSolutions.example"
-            className="leading-[2.5] text-lg text-black"
-          >
-            hello@MITSDSolutions.example
-          </a>
-          <span className="text-lg">Made for the team, everywhere</span>
-        </div>
       </div>
-      <hr className="text-blue-100 mt-10 w-full" />
-      <div className="text-center text-black mt-5">
-        © 2026 Modern-IT-Services-Digital-Solutions, Inc. All rights reserved.
-      </div>
-      {/* <div className="text-end text-black">
-        privacy
-      </div> */}
-    </div>
+    </footer>
   );
-}
+};
 
-export default Footer
+export default Footer;

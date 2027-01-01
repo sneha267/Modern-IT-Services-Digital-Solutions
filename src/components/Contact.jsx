@@ -1,9 +1,20 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, MoveLeft } from "lucide-react";
-import {useNavigate} from "react-router-dom"
+import {
+  Mail,
+  MapPin,
+  ArrowLeft,
+  ArrowRight,
+  Send,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
 
 const Contact = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+
+  // Form state
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -14,6 +25,7 @@ const Contact = () => {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("");
 
+  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -30,6 +42,7 @@ const Contact = () => {
     setStatus("");
   };
 
+  // Form validation
   const validateForm = () => {
     let newErrors = {};
 
@@ -60,228 +73,332 @@ const Contact = () => {
     return Object.keys(newErrors).length === 0;
   };
 
+  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (validateForm()) {
-      try {
-      
-        console.log("Contact Form Data:", formData);
+      console.log("Contact Form Data:", formData);
 
-        setStatus("success");
+      setStatus("success");
 
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          message: "",
-        });
-      } catch (error) {
-        setStatus("error",error);
-      }
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
     }
   };
 
-  return (
-    <section className="min-h-screen bg-yellow-100/50 text-black px-6 py-20">
-      <button
-        onClick={() => navigate("/")}
-        className="rounded hover:text-black px-5 py-1 text-bold border-3 border-yellow-500 hover:bg-yellow-500  transition-transform cursor-pointer duration-300 ease-in-out hover:scale-104"
-      >
-        <MoveLeft
-          size={40}
-          className="text-yellow-500 hover:text-black"
-          strokeWidth={1.5}
-          nonScalingStroke
-        />
-      </button>
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-yellow-400 font-semibold tracking-widest uppercase mb-3">
-            Get In Touch
-          </p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-5">
-            Let's Start a <span className="text-yellow-500">Conversation</span>
-          </h1>
-          <p className="text-black max-w-2xl mx-auto">
-            Have a project in mind or need help with your business? We'd love to
-            hear from you. Send us a message and let's build something amazing
-            together.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <div>
-              <h2 className="text-2xl font-bold mb-4">Contact Information</h2>
+  // Contact details
+  const contactDetails = [
+    {
+      icon: Mail,
+      title: "Email Us",
+      detail: "contact@yourcompany.com",
+      description: "Send us your queries anytime.",
+    },
+    {
+      title: "Call Us",
+      detail: "+91 9999999999",
+      description: "Let's discuss your next project.",
+    },
+    {
+      icon: MapPin,
+      title: "Our Location",
+      detail: "Maharashtra, India",
+      description: "Connecting businesses worldwide.",
+    },
+  ];
 
-              <p className="text-black">
-                Reach out to us through any of the following channels. Our team
-                will be happy to assist you.
+  // Social links
+  const socialLinks = [
+    {
+      name: "LinkedIn",
+      link: "https://linkedin.com",
+    },
+    {
+      name: "Instagram",
+      link: "https://instagram.com",
+    },
+    {
+      name: "GitHub",
+      link: "https://github.com",
+    },
+  ];
+
+  return (
+    <section className="bg-[#f3f6ef] min-h-screen">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-yellow-950 text-white">
+        <div className="absolute -top-32 -right-20 w-96 h-96 bg-indigo-700/30 rounded-full blur-3xl" />
+
+        <div className="absolute -bottom-40 -left-20 w-96 h-96 bg-yellow-400/10 rounded-full blur-3xl" />
+
+        <div className="relative max-w-7xl mx-auto px-6 py-16 md:py-24">
+          <button
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2 text-indigo-200 hover:text-yellow-400 transition-all mb-12"
+          >
+            <ArrowLeft size={19} />
+            Back to Home
+          </button>
+
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-800 border border-indigo-700 text-yellow-300 text-sm font-semibold mb-7">
+              <Sparkles size={16} />
+              LET'S CONNECT
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+              Let's Build Something
+              <span className="block text-yellow-400 mt-2">
+                Amazing Together.
+              </span>
+            </h1>
+
+            <p className="text-indigo-200 text-base md:text-lg leading-8 max-w-2xl mx-auto">
+              Have an idea, a project, or a business challenge? We're here to
+              help you transform your vision into innovative digital solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Contact Section */}
+      <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14">
+          {/* Left Side - Contact Information */}
+          <div className="lg:col-span-2">
+            <div className="mb-10">
+              <p className="text-indigo-700 font-bold uppercase tracking-widest text-sm mb-3">
+                Contact Information
+              </p>
+
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-5">
+                We'd Love to
+                <span className="text-indigo-700"> Hear From You.</span>
+              </h2>
+
+              <p className="text-slate-500 leading-7">
+                Whether you're looking for a new website, software development,
+                or technical support, our team is ready to help you.
               </p>
             </div>
 
-            <div className="flex items-center gap-5 p-5 rounded-xl bg-white border border-gray-800">
-              <div className="bg-yellow-500/10 p-4 rounded-lg">
-                <Mail className="text-yellow-400" size={25} />
-              </div>
+            {/* Contact Cards */}
+            <div className="space-y-4">
+              {contactDetails.map((item) => {
+                const Icon = item.icon;
 
-              <div>
-                <h3 className="font-semibold mb-1">Email Us</h3>
-                <p className="text-black text-sm">contact@yourcompany.com</p>
-              </div>
+                return (
+                  <div
+                    key={item.title}
+                    className="group flex items-center gap-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-indigo-200 transition-all duration-300"
+                  >
+                    <div className="shrink-0 bg-indigo-50 text-indigo-700 p-4 rounded-xl group-hover:bg-indigo-800 group-hover:text-yellow-400 transition-all duration-300">
+                      {Icon && <Icon size={25} />}
+                      {!Icon && <span className="text-xl font-bold">@</span>}
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-slate-900 text-lg">
+                        {item.title}
+                      </h3>
+
+                      <p className="text-indigo-700 text-sm font-semibold break-all">
+                        {item.detail}
+                      </p>
+
+                      <p className="text-slate-400 text-xs mt-1">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="flex items-center gap-5 p-5 rounded-xl bg-white border border-gray-800">
-              <div className="bg-yellow-500/10 p-4 rounded-lg">
-                <Phone className="text-yellow-400" size={25} />
-              </div>
+            {/* Social Media */}
+            <div className="mt-10">
+              <h3 className="text-slate-900 font-bold text-lg mb-4">
+                Connect With Us
+              </h3>
 
-              <div>
-                <h3 className="font-semibold mb-1">Call Us</h3>
-                <p className="text-black text-sm">+91 99999999</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-5 p-5 rounded-xl bg-yellow-500 border border-gray-800">
-              <div className="bg-white p-4 rounded-lg">
-                <MapPin className="text-yellow-400" size={25} />
-              </div>
-
-              <div>
-                <h3 className="font-semibold mb-1">Our Location</h3>
-                <p className="text-black text-sm">Maharashtra, India</p>
-              </div>
-            </div>
-
-            <div className="pt-5">
-              <h3 className="font-semibold mb-5">Follow Us</h3>
-
-              <div className="flex gap-4">
-                {[
-                  { name: "Github", link: "https://github.com", icon: "GH" },
-                  {
-                    name: "Linkedin",
-                    link: "https://linkedin.com",
-                    icon: "IN",
-                  },
-                  {
-                    name: "Instagram",
-                    link: "https://instagram.com",
-                    icon: "IG",
-                  },
-                  { name: "Twitter", link: "https://twitter.com", icon: "X" },
-                ].map((social, index) => (
+              <div className="flex flex-wrap gap-3">
+                {socialLinks.map((social) => (
                   <a
-                    key={index}
+                    key={social.name}
                     href={social.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-lg bg-white border border-gray-800 hover:bg-yellow-600 hover:border-yellow-600 transition duration-300"
+                    aria-label={social.name}
+                    className="px-5 py-3 rounded-xl bg-indigo-950 text-white hover:bg-yellow-400 hover:text-indigo-950 transition-all duration-300 shadow-sm"
                   >
-                    {social.icon}
+                    {social.name}
                   </a>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="bg-white border border-gray-800 rounded-2xl p-6 md:p-10">
-            <h2 className="text-2xl font-bold mb-2">Send Us a Message</h2>
+          {/* Right Side - Contact Form */}
+          <div className="lg:col-span-3">
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-indigo-100/50 p-6 sm:p-9 md:p-10">
+              <div className="mb-8">
+                <div className="inline-flex items-center justify-center bg-yellow-100 text-indigo-800 p-3 rounded-xl mb-5">
+                  <MessageCircle size={25} />
+                </div>
 
-            <p className="text-black text-sm mb-8">
-              Fill out the form below and we'll get back to you.
+                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">
+                  Send Us a Message
+                </h2>
+
+                <p className="text-slate-500 text-sm leading-6">
+                  Fill in the details below. We'd love to know more about your
+                  requirements.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Name and Email */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      Full Name
+                    </label>
+
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="John Doe"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all"
+                    />
+
+                    {errors.name && (
+                      <p className="text-red-500 text-xs mt-2">{errors.name}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-slate-700 mb-2">
+                      Email Address
+                    </label>
+
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="john@example.com"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all"
+                    />
+
+                    {errors.email && (
+                      <p className="text-red-500 text-xs mt-2">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Phone Number */}
+                <div>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Phone Number
+                  </label>
+
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 XXXXX XXXXX"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all"
+                  />
+
+                  {errors.phone && (
+                    <p className="text-red-500 text-xs mt-2">{errors.phone}</p>
+                  )}
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
+                    Your Message
+                  </label>
+
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows="5"
+                    placeholder="Tell us about your project, ideas or requirements..."
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all resize-none"
+                  />
+
+                  {errors.message && (
+                    <p className="text-red-500 text-xs mt-2">
+                      {errors.message}
+                    </p>
+                  )}
+                </div>
+
+                {/* Success Message */}
+                {status === "success" && (
+                  <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl text-sm">
+                    Your form passed validation successfully!
+                  </div>
+                )}
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="group w-full flex items-center justify-center gap-3 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-200 hover:shadow-indigo-300 hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  Send Message
+                  <Send
+                    size={18}
+                    className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                  />
+                </button>
+
+                <p className="text-center text-xs text-slate-400">
+                  We'd love to hear about your next big idea.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom CTA */}
+      <div className="max-w-7xl mx-auto px-6 pb-16">
+        <div className="relative overflow-hidden bg-indigo-950 rounded-3xl px-8 py-12 md:px-14 text-center">
+          <div className="absolute -right-10 -top-20 w-64 h-64 bg-indigo-700/40 rounded-full blur-3xl" />
+
+          <div className="relative">
+            <Sparkles className="text-yellow-400 mx-auto mb-5" size={32} />
+
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4">
+              Have an Idea? Let's Make It Happen!
+            </h2>
+
+            <p className="text-indigo-200 max-w-xl mx-auto leading-7">
+              Great digital experiences start with a conversation. Take the
+              first step towards your next project.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label className="block text-sm mb-2">Full Name</label>
-
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your name"
-                  className="w-full bg-white border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-500 transition"
-                />
-
-                {errors.name && (
-                  <p className="text-red-400 text-sm mt-1">{errors.name}</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-sm mb-2">Email Address</label>
-
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter your email"
-                  className="w-full bg-white border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-500 transition"
-                />
-
-                {errors.email && (
-                  <p className="text-red-400 text-sm mt-1">{errors.email}</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-sm mb-2">Phone Number</label>
-
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="Enter your phone number"
-                  className="w-full bg-white border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-500 transition"
-                />
-
-                {errors.phone && (
-                  <p className="text-red-400 text-sm mt-1">{errors.phone}</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-sm mb-2">Your Message</label>
-
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="5"
-                  placeholder="Tell us about your project..."
-                  className="w-full bg-white border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-yellow-500 transition resize-none"
-                />
-
-                {errors.message && (
-                  <p className="text-red-400 text-sm mt-1">{errors.message}</p>
-                )}
-              </div>
-
-              {status === "success" && (
-                <div className="bg-green-500/10 border border-green-500/30 text-green-400 p-4 rounded-lg">
-                  Your message has been submitted successfully!
-                </div>
-              )}
-
-              {status === "error" && (
-                <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-4 rounded-lg">
-                  Something went wrong. Please try again.
-                </div>
-              )}
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full flex items-center justify-center gap-3 bg-yellow-600 hover:bg-yellow-700 py-3 rounded-lg font-semibold transition duration-300"
-              >
-                Send Message
-                {/* <Send size={18} /> */}
-              </button>
-            </form>
+            <button
+              onClick={() => navigate("/services")}
+              className="inline-flex items-center gap-2 mt-7 bg-yellow-400 text-indigo-950 font-bold px-7 py-3.5 rounded-xl hover:bg-yellow-300 hover:scale-105 transition-all duration-300"
+            >
+              Explore Our Services
+              <ArrowRight size={18} />
+            </button>
           </div>
         </div>
       </div>
