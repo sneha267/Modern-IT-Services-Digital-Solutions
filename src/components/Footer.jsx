@@ -1,5 +1,5 @@
 import {
-  GraduationCap,
+  // GraduationCap,
   // Linkedin,
   // Instagram,
   // Facebook,
@@ -40,18 +40,25 @@ const Footer = () => {
               to="/"
               className="flex items-center gap-3 lg:mb-6 sm:mb-4 sm:text-base group w-fit"
             >
-              <div className="bg-yellow-400 p-2 rounded-xl group-hover:rotate-6 transition-transform">
-                <GraduationCap size={38} className="text-indigo-950" />
+              {/* Custom M Logo */}
+              <div className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-400 via-cyan-300 to-indigo-400 shadow-md group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
+                <span className="text-4xl sm:text-5xl font-black italic leading-none text-indigo-950">
+                  M
+                </span>
+
+                <span className="absolute top-1 right-1 w-2 h-2 bg-white rounded-sm" />
+                <span className="absolute top-4 -right-1 w-1.5 h-1.5 bg-yellow-400 rounded-sm" />
+                <span className="absolute top-0 right-4 w-1.5 h-1.5 bg-indigo-950 rounded-sm" />
               </div>
 
-              <div>
-                <h2 className="text-md font-extrabold">Modern IT</h2>
-                <p className="text-xs tracking-widest text-indigo-300">
+              {/* Brand Name */}
+              <div className="flex flex-col leading-none">
+                <h2 className="text-md font-extrabold text-white">Modern IT</h2>
+                <p className="text-xs tracking-widest text-yellow-400 mt-1">
                   DIGITAL SOLUTIONS
                 </p>
               </div>
             </Link>
-
             <p className="text-indigo-200 text-sm leading-4 text-justify">
               Empowering businesses with innovative technology and modern
               digital solutions. We help turn your ideas into meaningful digital

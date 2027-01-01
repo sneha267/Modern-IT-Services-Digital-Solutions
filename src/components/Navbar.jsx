@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { GraduationCap, Menu, Search, X, ChevronRight } from "lucide-react";
+import { 
+  //GraduationCap, 
+  Menu, Search, X, ChevronRight } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
 const Navbar = () => {
@@ -40,12 +42,14 @@ const Navbar = () => {
               onClick={closeMenu}
               className="flex items-center gap-2 group"
             >
-              <div className="bg-indigo-100 p-2 rounded-xl group-hover:bg-yellow-100 transition-colors">
-                <GraduationCap
-                  size={38}
-                  strokeWidth={2}
-                  className="text-indigo-800"
-                />
+              <div className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-50 via-blue-50 to-cyan-100 border border-blue-100 shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-300">
+                <span className="text-4xl sm:text-5xl font-black italic leading-none bg-gradient-to-br from-indigo-900 via-blue-600 to-cyan-400 bg-clip-text text-transparent">
+                  M
+                </span>
+
+                <span className="absolute top-1 right-1 w-2 h-2 bg-cyan-400 rounded-sm" />
+                <span className="absolute top-4 -right-1 w-1.5 h-1.5 bg-indigo-500 rounded-sm" />
+                <span className="absolute top-0 right-4 w-1.5 h-1.5 bg-blue-500 rounded-sm" />
               </div>
 
               <div className="hidden sm:block">
@@ -149,7 +153,7 @@ const Navbar = () => {
           <div className="mb-6 pb-4 border-b border-indigo-800">
             <h2 className="text-lg font-bold text-white">Modern IT</h2>
 
-            <p className="text-xs tracking-widest text-indigo-300">
+            <p className="text-xs tracking-widest text-yellow-500">
               DIGITAL SOLUTIONS
             </p>
           </div>
