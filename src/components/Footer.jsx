@@ -188,6 +188,56 @@ const Footer = () => {
             </div>
           </div>
         </div>
+<<<<<<< HEAD
+=======
+        <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 leading-8">
+          <Link to="/#features" className="leading-[2.5] text-lg   text-black">
+            Features
+          </Link>
+          <Link to="/#" className="leading-[2.5]  text-lg    text-black">
+            Dashboard
+          </Link>
+          <Link
+            to="/#how-it-works"
+            className="leading-[2.5] text-lg   text-black"
+          >
+            How-it-works
+          </Link>
+          <Link to="/#pricing" className="leading-[2.5] text-lg  text-black">
+            Pricing
+          </Link>
+        </div>
+        <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 px-6 sm:px-8 lg:px-10 ">
+          <Link to="/#contact" className=" text-lg leading-[2.5]   text-black">
+            About us
+          </Link>
+          <Link
+            to="/#contact"
+            className="   text-lg  leading-[2.5]  text-black"
+          >
+            Contact
+          </Link>
+          <Link
+            to="/#help-center"
+            className=" leading-[2.5] text-lg    text-black"
+          >
+            Help center
+          </Link>
+          <Link to="/#faqs" className=" leading-[2.5] text-lg  text-black">
+            FAQs
+          </Link>
+        </div>
+        <div className="flex flex-col col-span-1 pt-4 mt-2 sm:mt-4 text-black leading-8 px-6 sm:px-8 lg:px-10">
+          <p className="text-lg">GET IN TOUCH</p>
+          <a
+            href="hello@ModernITServicesDigitalSolutions.example"
+            className="leading-[2.5] text-lg text-black"
+          >
+            hello@MITSDS.com
+          </a>
+          <span className="text-lg">Made for the team, everywhere</span>
+        </div>
+>>>>>>> 49a82155c3cdf6d97932bfab087c3588f068b416
       </div>
     </footer>
   );
