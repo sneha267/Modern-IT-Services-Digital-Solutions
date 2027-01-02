@@ -9,6 +9,8 @@ import {
   ArrowUpRight,
   ArrowRight,
 } from "lucide-react";
+// import { GrFacebookOption } from "react-icons/gr";
+import { FaInstagram, FaFacebook, FaLinkedin } from "react-icons/fa";
 
 import { Link } from "react-router-dom";
 
@@ -74,7 +76,9 @@ const Footer = () => {
                 aria-label="LinkedIn"
                 className="p-2.5 rounded-full bg-indigo-900 hover:bg-yellow-400 hover:text-indigo-950 transition-all duration-300"
               >
-                {/* <Linkedin size={19} /> */}Ldin
+                {/* <Linkedin size={19} /> */}
+
+                <FaLinkedin size={20} />
               </a>
 
               <a
@@ -84,7 +88,7 @@ const Footer = () => {
                 aria-label="Instagram"
                 className="p-2.5 rounded-full bg-indigo-900 hover:bg-yellow-400 hover:text-indigo-950 transition-all duration-300"
               >
-                {/* <Instagram size={19} /> */}ig
+                <FaInstagram size={20} />
               </a>
 
               <a
@@ -94,7 +98,7 @@ const Footer = () => {
                 aria-label="Facebook"
                 className="p-2.5 rounded-full bg-indigo-900 hover:bg-yellow-400 hover:text-indigo-950 transition-all duration-300"
               >
-                {/* <Facebook size={19} /> */}fb
+                <FaFacebook size={20} />
               </a>
             </div>
           </div>
