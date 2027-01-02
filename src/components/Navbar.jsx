@@ -3,14 +3,16 @@ import {
   //GraduationCap, 
   Menu, Search, X, ChevronRight } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import { signOut } from "firebase/auth";
+import { auth } from "../firebase";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-
   const navigate = useNavigate();
   const location = useLocation();
-
+  const { user, loading } = useAuth();
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about-us" },
@@ -29,7 +31,15 @@ const Navbar = () => {
   };
 
   const closeMenu = () => setIsOpen(false);
-
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      setIsOpen(false);
+      navigate("/login");
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  };
   return (
     <>
       {/* MAIN NAVBAR */}
@@ -103,20 +113,38 @@ const Navbar = () => {
 
             {/* Desktop Authentication */}
             <div className="hidden md:flex items-center gap-3">
-              <Link
-                to="/login"
-                className="px-5 py-2 text-sm font-semibold text-indigo-800 rounded-full hover:bg-indigo-50 transition-all"
-              >
-                Login
-              </Link>
+              {!loading &&
+                (user ? (
+                  <>
+                    <span className="text-sm font-semibold text-indigo-800">
+                      Welcome, {user.displayName || user.email}
+                    </span>
 
-              <Link
-                to="/register"
-                className="flex items-center gap-2 px-5 py-2.5 bg-indigo-800 text-white text-sm font-semibold rounded-full hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-200 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                Get Started
-                <ChevronRight size={16} />
-              </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="px-5 py-2 bg-indigo-800 text-white text-sm font-semibold rounded-full hover:bg-indigo-700 transition-all"
+                    >
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <div>
+                    {/* <Link
+                      to="/login"
+                      className="px-5 py-2 text-sm font-semibold text-indigo-800 rounded-full hover:bg-indigo-50 transition-all"
+                    >
+                      Login
+                    </Link> */}
+
+                    <Link
+                      to="/register"
+                      className="flex items-center gap-2 px-5 py-2.5 bg-indigo-800 text-white text-sm font-semibold rounded-full hover:bg-indigo-700 transition-all duration-300"
+                    >
+                      Get Started
+                      <ChevronRight size={16} />
+                    </Link>
+                  </div>
+                ))}
             </div>
 
             {/* Mobile Toggle */}
@@ -198,24 +226,42 @@ const Navbar = () => {
             </button>
           </form>
 
-          {/* Authentication */}
+          {/* Mobile Authentication */}
           <div className="flex flex-col gap-3 mt-6">
-            <Link
-              to="/login"
-              onClick={closeMenu}
-              className="text-center border border-yellow-400 text-yellow-400 py-3 rounded-xl font-semibold hover:bg-yellow-400 hover:text-indigo-950 transition-all"
-            >
-              Login
-            </Link>
+            {!loading &&
+              (user ? (
+                <>
+                  <p className="text-center text-yellow-400 font-semibold text-sm">
+                    Welcome, {user.displayName || user.email}
+                  </p>
 
-            <Link
-              to="/register"
-              onClick={closeMenu}
-              className="flex items-center justify-center gap-2 bg-yellow-500 text-indigo-950 py-3 rounded-xl font-bold hover:bg-yellow-400 transition-all"
-            >
-              Get Started
-              <ChevronRight size={18} />
-            </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="text-center border border-yellow-400 text-yellow-400 py-3 rounded-xl font-semibold hover:bg-yellow-400 hover:text-indigo-950 transition-all"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  {/* <Link
+                    to="/login"
+                    onClick={closeMenu}
+                    className="text-center border border-yellow-400 text-yellow-400 py-3 rounded-xl font-semibold hover:bg-yellow-400 hover:text-indigo-950 transition-all"
+                  >
+                    Login
+                  </Link> */}
+
+                  <Link
+                    to="/register"
+                    onClick={closeMenu}
+                    className="flex items-center justify-center gap-2 bg-yellow-500 text-indigo-950 py-3 rounded-xl font-bold hover:bg-yellow-400 transition-all"
+                  >
+                    Get Started
+                    <ChevronRight size={18} />
+                  </Link>
+                </>
+              ))}
           </div>
 
           {/* Sidebar Footer */}

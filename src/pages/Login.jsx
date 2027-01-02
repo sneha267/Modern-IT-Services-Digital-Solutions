@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -12,10 +12,12 @@ import {
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
-
+import { auth } from "../firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -30,10 +32,50 @@ const Login = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Login form data:", formData);
-  };
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    setError("");
+    setLoading(true);
+
+    // Authenticate user with Firebase
+    const userCredential = await signInWithEmailAndPassword(
+      auth,
+      formData.email,
+      formData.password,
+    );
+
+    console.log("Login successful:", userCredential.user);
+
+    // Redirect after successful login
+    navigate("/");
+  } catch (error) {
+    console.error("Login Error:", error);
+
+    switch (error.code) {
+      case "auth/invalid-credential":
+        setError("Invalid email or password.");
+        break;
+
+      case "auth/invalid-email":
+        setError("Please enter a valid email address.");
+        break;
+
+      case "auth/too-many-requests":
+        setError("Too many attempts. Please try again later.");
+        break;
+
+      default:
+        setError("Login failed. Please try again.");
+    }
+  } finally {
+    setLoading(false);
+  }
+};
+
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-[#fffdf5] flex items-center justify-center p-3 sm:p-4">
@@ -207,13 +249,15 @@ const Login = () => {
                   </button>
                 </div>
               </div>
-
-              {/* Login Button */}
+              {error && (
+                <p className="text-red-500 text-sm text-center">{error}</p>
+              )}
               <button
                 type="submit"
-                className="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 rounded-xl transition duration-300 shadow-md hover:shadow-lg mt-2"
+                disabled={loading}
+                className="w-full bg-yellow-500 hover:bg-yellow-600 disabled:opacity-60 disabled:cursor-not-allowed text-black font-semibold py-3 rounded-xl transition duration-300 shadow-md hover:shadow-lg mt-2"
               >
-                Login
+                {loading ? "Logging in..." : "Login"}
               </button>
             </form>
 

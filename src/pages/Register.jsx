@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate  } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -13,7 +13,13 @@ import {
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
+import { auth } from "../firebase";
 
+import {
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signOut,
+} from "firebase/auth";
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -37,7 +43,7 @@ const Register = () => {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
@@ -45,10 +51,35 @@ const Register = () => {
       return;
     }
 
-    setError("");
-    console.log("Registration data:", formData);
-  };
+    try {
+      setError("");
 
+      // Create a new Firebase account
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        formData.email,
+        formData.password,
+      );
+
+      // Save the user's name in Firebase profile
+      await updateProfile(userCredential.user, {
+        displayName: formData.name,
+      });
+      await signOut(auth);
+
+      navigate("/login");
+      console.log("User registered successfully!");
+      console.log(userCredential.user);
+
+      // Redirect after successful registration
+      navigate("/login");
+    } catch (error) {
+      console.error("Registration Error:", error);
+
+      setError(error.message);
+    }
+  };
+const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-[#fffdf5] flex items-center justify-center p-3 sm:p-4">
       <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 bg-white rounded-3xl shadow-2xl overflow-hidden border border-yellow-100 md:min-h-[calc(100vh-2rem)]">
